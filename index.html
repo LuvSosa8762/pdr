@@ -79,6 +79,14 @@ textarea,input[type=text]{width:100%;font:inherit;font-size:16px;padding:10px;bo
 .src{font-size:13px;color:var(--mut)}
 .src a{color:var(--blue2)}
 .fulltext p{margin:8px 0;font-size:15px;line-height:1.5}
+#view>*{animation:up .38s cubic-bezier(.2,.7,.2,1) both}
+@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.btn,.opt,.card,.tabs button{transition:transform .18s ease,background-color .25s ease,border-color .25s ease,color .25s ease,opacity .25s ease}
+.btn:active,.opt:active,.catb:active{transform:scale(.97)}
+.catb{flex-direction:column;min-height:112px;gap:6px}
+.catb svg{width:58px;height:38px;color:var(--blue2)}
+.catb small{font-weight:400;color:var(--mut)}
+.list button:active{background:light-dark(#eef3fb,#222b36)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media (max-width:380px){.tabs button{font-size:11px}}
 @media (max-width:520px){#topinfo{display:none}}
@@ -307,9 +315,27 @@ const QD=[
 [33,"Що означає цей знак?",["Обмеження мінімальної швидкості","Обмеження максимальної швидкості","Рекомендована швидкість","Номер дороги"],0,"Знак 4.12 «Обмеження мінімальної швидкості» — синій круг. Червоне коло (3.29) — максимальна.","4.12"],
 [33,"Що означає цей знак?",["Перехрещення з другорядною дорогою","Перехрещення рівнозначних доріг","Головна дорога","Кінець головної"],0,"Знак 1.22 — ти на головній, справа і зліва другорядні.","1.22"],
 [34,"Чи можна перетинати суцільну лінію розмітки 1.1?",["Ні","Так, для обгону","Так, для розвороту","Так, уночі"],0,"Розмітку 1.1 перетинати заборонено."],
-[34,"Розмітка 1.12 (стоп-лінія) показує:",["Місце зупинки при заборонному сигналі чи для надання переваги","Пішохідний перехід","Місце стоянки","Кінець смуги"],0,"П. 16.3, 20.3: перед стоп-лінією зупиняються."]
+[34,"Розмітка 1.12 (стоп-лінія) показує:",["Місце зупинки при заборонному сигналі чи для надання переваги","Пішохідний перехід","Місце стоянки","Кінець смуги"],0,"П. 16.3, 20.3: перед стоп-лінією зупиняються."],
+[11,"Вантажівка з дозволеною масою понад 3,5 т на дорозі з трьома і більше смугами в одному напрямку. Виїзд на крайню ліву смугу дозволено:",["Тільки для повороту ліворуч і розвороту","Завжди","Для обгону легковиків","Ніколи"],0,"П. 11.6: вантажівки понад 3,5 т займають крайню ліву смугу лише для повороту ліворуч і розвороту (а в населених пунктах на односторонніх дорогах ще для зупинки зліва, щоб вантажити чи розвантажувати).",null,"C"],
+[12,"Вантажівка перевозить людей у кузові. Яка максимальна швидкість поза населеним пунктом?",["50 км/год","60 км/год","70 км/год","90 км/год"],1,"П. 12.6 в: вантажні автомобілі, що перевозять людей у кузові, і мопеди — не більше 60 км/год.",null,"C"],
+[22,"Вантаж виступає ззаду більш як на 1 м за габарити. Що треба зробити?",["Нічого, якщо він щільно прикритий","Позначити його відповідно до вимог підпункту «з» пункту 30.3","Перевозити лише вночі","Закріпити червоною стрічкою без позначки"],1,"П. 22.4: такий вантаж позначається відповідно до вимог підпункту «з» пункту 30.3.",null,"C"],
+[27,"Вантажівка понад 3,5 т на автомагістралі. Де вона може рухатися?",["Лише першою і другою смугами (крім повороту ліворуч і розвороту)","Будь-якою смугою","Тільки крайньою правою смугою","Лише по узбіччю"],0,"П. 27.2 б: вантажівки понад 3,5 т не можна рухатися поза першою і другою смугами. Виняток: поворот ліворуч і розворот.",null,"C"],
+[28,"Вантажівка понад 3,5 т стоїть на крутому підйомі в горах. Що обов'язково?",["Використати противідкотні упори","Вимкнути двигун і відпустити зчеплення","Залишити вмикнутою лише передачу","Нічого, якщо гальма справні"],0,"П. 28.2 б: під час зупинки чи стоянки на підйомах і спусках використовують противідкотні упори; гірські гальма — якщо їх встановив завод.",null,"C"],
+[33,"Що означає знак 3.3?",["Рух вантажних автомобілів заборонено","Рух легкових автомобілів заборонено","Вантажні можуть рухатися тільки вночі","Обмеження ваги 3,5 т"],0,"Знак 3.3: заборона руху вантажних автомобілів (розділ 33 ПДР).",null,"C"],
+[2,"Водій мотоцикла під час руху зобов'язаний:",["Бути в застебнутому мотошоломі","Мати при собі тільки ліхтарик","Не вмикати фари вдень","Їхати лише по тротуару"],0,"П. 2.3 г: під час руху на мотоциклі й мопеді водій має бути в застебнутому мотошоломі і не возити пасажирів без застебнутих мотошоломів.",null,"A"],
+[21,"Дитина зростом 140 см їде на задньому сидінні мотоцикла. Це:",["Дозволено","Заборонено: дітей зростом менше 150 см на задньому сидінні мотоцикла і мопеда возити не можна","Дозволено в шоломі","Дозволено на короткі відстані"],1,"П. 21.11 б: на задньому сидінні мотоцикла і мопеда дітей зростом менше 150 см возити заборонено (винятки — регулярні автобуси та спецтранспорт).",null,"A"],
+[12,"Мотоцикл із легковим причепом поза населеним пунктом. Максимальна швидкість:",["70 км/год","80 км/год","90 км/год","110 км/год"],1,"П. 12.6 а: легкові автомобілі з причепом і мотоцикли — не більше 80 км/год.",null,"A"],
+[17,"Мотоцикл без бокового причепа може їхати:",["Смугою для маршрутних ТЗ, позначеною знаками 5.8 або 5.11","Тільки по тротуару","Тільки по узбіччю","Тільки на зустрічній смузі"],0,"П. 17.1: смугою для маршрутних можуть їхати таксі, мопеди, мотоцикли (крім мотоциклів з боковим причепом) і велосипедисти.",null,"A"],
+[19,"Мотоцикл, що рухається в темряву, повинен мати:",["Увімкнені фари ближнього (дальнього) світла","Лише габаритні ліхтарі","Нічого, якщо дорога освітлена","Лише аварійну сигналізацію"],0,"П. 19.1 а: на всіх механічних ТЗ у темряву та в тунелях — фари ближнього (дальнього) світла.",null,"A"],
+[2,"Чи можна керувати мотоциклом у стані втоми?",["Так, якщо недалеко","Ні: заборонено керувати у стані стомлення, хворобливому стані або під впливом ліків, що знижують увагу","Так, удень","Так, якщо ввімкнена аварійка"],1,"П. 2.9 а, б: заборонено керувати в стані сп'яніння, хворобливому стані або стомленні, а також під дією препаратів, що знижують увагу.",null,"A"],
+[12,"Мопед поза населеним пунктом. Максимальна швидкість:",["50 км/год","60 км/год","70 км/год","80 км/год"],1,"П. 12.6 в: мопеди і вантажні авто з людьми в кузові — не більше 60 км/год.",null,"AM"],
+[19,"Мопед у темряву має мати:",["Фари або ліхтарі","Нічого","Лише дзеркала","Тільки знак аварійної зупинки"],0,"П. 19.1 б: на мопедах (велосипедах) — фари або ліхтарі.",null,"AM"],
+[17,"Мопед може їхати смугою для маршрутних ТЗ, позначеною знаками 5.8 або 5.11:",["Так","Ні, ніколи","Лише вночі","Лише у випадку ДТП"],0,"П. 17.1: смугою для маршрутних можуть їхати мопеди разом із таксі, мотоциклами без бокового причепа і велосипедистами.",null,"AM"],
+[21,"Дитина зростом 135 см на задньому сидінні мопеда:",["Дозволено","Заборонено: дітей зростом менше 150 см на задньому сидінні мопеда возити не можна","Дозволено в шоломі","Дозволено, якщо мопед повільний"],1,"П. 21.11 б: на задньому сидінні мотоцикла і мопеда дітей зростом менше 150 см возити заборонено.",null,"AM"],
+[24,"З якого віку можна вчитися водінню мопеда?",["12 років","14 років","16 років","18 років"],1,"П. 24.2: навчатися водінню мотоцикла чи мопеда можна з 14 років.",null,"AM"],
+[2,"Мопедист під час руху зобов'язаний:",["Бути в застебнутому мотошоломі","Не вмикати фари вдень","Їхати по тротуару","Возити без шолома двох пасажирів"],0,"П. 2.3 г: на мопеді — застебнутий мотошолом, і не возити пасажирів без застебнутих мотошоломів.",null,"AM"]
 ];
-const Q=QD.map((r,i)=>({id:"q"+(i+1),s:r[0],q:r[1],o:r[2],a:r[3],e:r[4],sign:r[5]||null}));
+const Q=QD.map((r,i)=>({id:"q"+(i+1),s:r[0],q:r[1],o:r[2],a:r[3],e:r[4],sign:r[5]||null,c:r[6]||"B"}));
 
 /* ---------------- ФЛЕШ-КАРТКИ ---------------- */
 const NUMS=[
@@ -374,6 +400,12 @@ const ready=()=>Math.round(Q.filter(known).length/Q.length*100);
 const secQ=s=>Q.filter(q=>q.s===s);
 const due=()=>CARDS.filter(c=>{const r=S.cards[c.id];return !r||r.due<=Date.now()});
 
+const CATICO={
+B:'<svg viewBox="0 0 64 40" aria-hidden="true"><rect x="4" y="18" width="56" height="14" rx="5" fill="currentColor"/><path d="M14 18 L22 8 H42 L50 18Z" fill="currentColor" opacity=".75"/><circle cx="16" cy="34" r="5" fill="#222"/><circle cx="48" cy="34" r="5" fill="#222"/></svg>',
+A:'<svg viewBox="0 0 64 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3"><circle cx="14" cy="28" r="8"/><circle cx="50" cy="28" r="8"/><path d="M14 28 L26 16 H40 L50 28 M26 16 L30 10 H36"/></g></svg>',
+AM:'<svg viewBox="0 0 64 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.6"><circle cx="14" cy="30" r="6"/><circle cx="50" cy="30" r="6"/><path d="M14 30 L24 22 H40 L50 30 M24 22 L28 14 H34"/></g></svg>',
+C:'<svg viewBox="0 0 64 40" aria-hidden="true"><rect x="2" y="8" width="36" height="22" rx="3" fill="currentColor"/><path d="M40 16 H52 L60 24 V30 H40Z" fill="currentColor" opacity=".75"/><circle cx="14" cy="32" r="5" fill="#222"/><circle cx="48" cy="32" r="5" fill="#222"/></svg>'};
+const CATNAME={B:"Легкові (B)",A:"Мотоцикл (A)",AM:"Мопед (AM)",C:"Вантажні (C)"};
 /* ---------------- НАВІГАЦІЯ ---------------- */
 const ICON={home:'<path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/>',test:'<path d="M6 3h12v18H6z M9 8h6 M9 12h6 M9 16h3"/>',learn:'<path d="M3 5h7a3 3 0 0 1 2 1 3 3 0 0 1 2-1h7v14h-7a3 3 0 0 0-2 1 3 3 0 0 0-2-1H3z M12 6v14"/>',cards:'<path d="M4 7h12v13H4z M8 4h12v13"/>',games:'<path d="M6 8h12a4 4 0 0 1 4 4v1a4 4 0 0 1-7 2.6L14 14h-4l-1 1.6A4 4 0 0 1 2 13v-1a4 4 0 0 1 4-4z M7 11v3 M5.5 12.5h3 M16 12h.01 M18 13.5h.01"/>'};
 const TABS=[["home","Головна"],["test","Тест"],["learn","Вчити"],["cards","Картки"],["games","Ігри"]];
@@ -414,16 +446,21 @@ function testMenu(){
   <div class="card"><h3>Іспит</h3><p class="sm mut">20 випадкових питань, 20 хвилин, ≤2 помилки. Пояснення — після завершення.</p><button class="btn pri" data-q="exam">Почати іспит</button></div>
   <div class="card"><h3>Тренування</h3><p class="sm mut">Відповідаєш — і одразу бачиш, чому так.</p>
   <div class="row"><button class="btn" data-q="all">Усі питання (${Q.length})</button><button class="btn" data-q="wrong" ${S.wrong.length?"":"disabled"}>Мої помилки (${S.wrong.length})</button><button class="btn" data-q="new">Ще не вивчені (${Q.filter(q=>!known(q)).length})</button></div></div>
+  <div class="card"><h3>Категорії</h3><p class="sm mut">Питання для мотоцикла, мопеда і вантажівки. Відповідаєш — одразу бачиш правильну відповідь.</p>
+  <div class="grid2">${["B","A","AM","C"].map(c=>`<button class="btn catb" data-cat="${c}">${CATICO[c]}<span>${CATNAME[c]}<br><small>${Q.filter(q=>q.c===c).length} питань</small></span></button>`).join("")}</div></div>
   <div class="card"><h3>За темою</h3><div class="list">${SEC.filter(s=>secQ(s[0]).length).map(s=>{const qs=secQ(s[0]),k=qs.filter(known).length;return `<button data-sec="${s[0]}"><span class="num">${s[0]}</span><span style="flex:1">${s[1]}<div class="pbar"><i style="width:${k/qs.length*100}%"></i></div></span><span class="sm mut">${k}/${qs.length}</span></button>`}).join("")}</div></div>`);
-  on("[data-q]",e=>startQuiz(e.currentTarget.dataset.q));on("[data-sec]",e=>startQuiz("sec",+e.currentTarget.dataset.sec));
+  on("[data-q]",e=>startQuiz(e.currentTarget.dataset.q));on("[data-cat]",e=>startQuiz("cat",e.currentTarget.dataset.cat));on("[data-sec]",e=>startQuiz("sec",+e.currentTarget.dataset.sec));
 }
-function startQuiz(mode,sec){
+function startQuiz(mode,sec,given){
   let list;
-  if(mode==="exam")list=shuf(Q).slice(0,20);
+  const B=Q.filter(q=>q.c==="B");
+  if(mode==="exam")list=shuf(B).slice(0,20);
   else if(mode==="wrong")list=shuf(S.wrong.map(id=>byId[id]).filter(Boolean));
-  else if(mode==="new")list=shuf(Q.filter(q=>!known(q)));
+  else if(mode==="new")list=shuf(B.filter(q=>!known(q)));
   else if(mode==="sec")list=shuf(secQ(sec));
-  else list=shuf(Q);
+  else if(mode==="cat")list=shuf(Q.filter(q=>q.c===sec));
+  else if(mode==="list")list=shuf(given||[]);
+  else list=shuf(B);
   list=list.map(q=>{const idx=shuf(q.o.map((_,i)=>i));return Object.assign({},q,{o:idx.map(i=>q.o[i]),a:idx.indexOf(q.a)})});
   if(!list.length){H(`<div class="card"><h2>Тут поки порожньо</h2><p>Немає питань для цього режиму — молодець!</p><button class="btn pri" id="bk">Назад</button></div>`);on("#bk",()=>go("test"));return}
   tabsEl.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.tab==="test"));
@@ -434,13 +471,15 @@ function startQuiz(mode,sec){
 const fmt=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return String(s/60|0).padStart(2,"0")+":"+String(s%60).padStart(2,"0")};
 function renderQ(st){
   const q=st.list[st.i],ex=st.mode==="exam",pick=st.picks[st.i],done=st.done[st.i];
-  const dots=st.list.length<=40?`<div class="dots">${st.list.map((x,j)=>{let c=j===st.i?"cur ":"";if(ex){if(st.picks[j]!=null)c+="a"}else if(st.done[j])c+=st.picks[j]===x.a?"ok":"bad";return `<i class="${c}"></i>`}).join("")}</div>`:"";
-  H(`<div class="game-top"><span>Питання ${st.i+1} з ${st.list.length}</span>${ex?`<span class="timer" id="tm">${fmt(st.end-Date.now())}</span>`:`<span class="sm mut">Розділ ${q.s}</span>`}</div>${dots}
+  const dots=st.list.length<=40?`<div class="dots">${st.list.map((x,j)=>{let c=j===st.i?"cur ":"";if(st.done[j])c+=st.picks[j]===x.a?"ok":"bad";return `<i class="${c}"></i>`}).join("")}</div>`:"";
+  H(`<div class="game-top"><span>Питання ${st.i+1} з ${st.list.length}</span>${ex?`<span class="sm">Помилок: ${st.errs||0}/2</span> <span class="timer" id="tm">${fmt(st.end-Date.now())}</span>`:`<span class="sm mut">Розділ ${q.s}</span>`}</div>${dots}
   <div class="card">${q.sign?`<div class="qsign">${signSvg(q.sign)}</div>`:""}<h3 style="font-family:'Golos Text',sans-serif;font-size:18px">${esc(q.q)}</h3>
-  ${q.o.map((o,j)=>{let c="opt";if(ex){if(pick===j)c+=" sel"}else if(done){if(j===q.a)c+=" ok";else if(j===pick)c+=" bad"}return `<button class="${c}" data-o="${j}" ${!ex&&done?"disabled":""}>${esc(o)}</button>`}).join("")}
-  ${!ex&&done?`<div class="expl"><b>${pick===q.a?"Правильно!":"Помилка."}</b> ${esc(q.e)}</div>`:""}</div>
+  ${q.o.map((o,j)=>{let c="opt";if(done){if(j===q.a)c+=" ok";else if(j===pick)c+=" bad"}else if(ex&&pick===j)c+=" sel";return `<button class="${c}" data-o="${j}" ${done?"disabled":""}>${esc(o)}</button>`}).join("")}
+  ${!ex&&done?`<div class="expl"><b>${pick===q.a?"Правильно!":"Помилка."}</b> ${pick===q.a?"":`Правильно: <b>${esc(q.o[q.a])}</b>. `}${esc(q.e)}</div>`:""}</div>
   <div class="row">${st.i>0?`<button class="btn" id="prev">Назад</button>`:""}${ex?`<button class="btn" id="next">${st.i<st.list.length-1?"Далі":"До першого"}</button><button class="btn pri" id="fin">Завершити</button>`:(done?`<button class="btn pri" id="next">${st.i<st.list.length-1?"Далі":"Результат"}</button>`:"")}${!ex?`<button class="btn ghost" id="quit">Вийти</button>`:""}</div>`);
-  on("[data-o]",e=>{const j=+e.currentTarget.dataset.o;st.picks[st.i]=j;if(ex){renderQ(st);return}st.done[st.i]=true;mark(q,j===q.a);renderQ(st)});
+  on("[data-o]",e=>{const j=+e.currentTarget.dataset.o;if(st.done[st.i])return;st.picks[st.i]=j;st.done[st.i]=true;
+    if(ex){if(j!==q.a)st.errs=(st.errs||0)+1;renderQ(st);if(st.errs>=2&&!st.early){st.early=true;setTimeout(()=>finishExam(st),1200)}return}
+    mark(q,j===q.a);renderQ(st)});
   on("#prev",()=>{st.i--;renderQ(st)});
   on("#next",()=>{if(st.i<st.list.length-1){st.i++;renderQ(st)}else if(ex){st.i=0;renderQ(st)}else trainResult(st)});
   on("#fin",()=>finishExam(st));on("#quit",()=>go("test"));
@@ -451,16 +490,19 @@ function trainResult(st){
   on("#again",()=>startQuiz(st.mode));on("#bk",()=>go("test"));
 }
 function finishExam(st){
+  if(st.finished)return;st.finished=true;
   if(timerId){clearInterval(timerId);timerId=null}
   let ok=0;st.list.forEach((q,j)=>{const r=st.picks[j]===q.a;if(r)ok++;mark(q,r)});
-  const pass=st.list.length-ok<=2;S.exams.push({d:Date.now(),score:ok,ok:pass});save();
-  const wr=st.list.map((q,j)=>({q,p:st.picks[j]})).filter(x=>x.p!==x.q.a);
-  H(`<div class="card" style="text-align:center"><div class="res" style="color:${pass?"var(--grn)":"var(--red)"}">${ok}/20</div><h2>${pass?"Іспит складено!":"Не складено"}</h2><p class="mut">${pass?"Так тримати — спробуй ще кілька разів для впевненості.":`Помилок: ${20-ok}. Можна не більше 2. Розбери їх нижче.`}</p>
-  <div class="row"><button class="btn pri" id="again">Новий іспит</button><button class="btn" id="bk">До тестів</button></div></div>
+  const pass=!st.early&&st.list.length-ok<=2;S.exams.push({d:Date.now(),score:ok,ok:pass});save();
+  const skipped=st.list.filter((q,j)=>st.picks[j]==null).length;
+  const wr=st.list.map((q,j)=>({q,p:st.picks[j]})).filter(x=>x.p!=null&&x.p!==x.q.a);
+  H(`<div class="card" style="text-align:center"><div class="res" style="color:${pass?"var(--grn)":"var(--red)"}">${ok}/20</div><h2>${pass?"Іспит складено!":"Не складено"}</h2><p class="mut">${st.early?"Тест завершено після 2 помилок. Розбери їх нижче.":pass?"Так тримати — спробуй ще кілька разів для впевненості.":`Помилок: ${20-ok}. Можна не більше 2. Розбери їх нижче.`}</p>
+  <div class="row">${wr.length?`<button class="btn yel" id="rev">Розібрати помилки</button>`:""}<button class="btn pri" id="again">Новий іспит</button><button class="btn" id="bk">До тестів</button></div></div>
+  ${skipped?`<p class="sm mut" style="margin:0 4px 12px">Без відповіді: ${skipped}. Правильні відповіді на них не показано.</p>`:""}
   ${wr.map((x,k)=>`<div class="card">${x.q.sign?`<div class="qsign">${signSvg(x.q.sign)}</div>`:""}<b>${esc(x.q.q)}</b>
   <p class="sm" style="margin:6px 0"><span style="color:var(--red)">Твоя відповідь: ${x.p==null?"без відповіді":esc(x.q.o[x.p])}</span><br><span style="color:var(--grn)">Правильно: ${esc(x.q.o[x.q.a])}</span></p>
   <div class="expl">${esc(x.q.e)}</div></div>`).join("")}`);
-  on("#again",()=>startQuiz("exam"));on("#bk",()=>go("test"));
+  on("#again",()=>startQuiz("exam"));on("#bk",()=>go("test"));on("#rev",()=>startQuiz("list",0,wr.map(x=>x.q)));
 }
 
 /* ---------------- ВЧИТИ ---------------- */
@@ -471,18 +513,27 @@ function learnMenu(){
   on("[data-sec]",e=>learnSec(+e.currentTarget.dataset.sec));
   on("#fullBtn",()=>fullTheory(""));
 }
-function fullTheory(q){
+const RULES_END=FULL.findIndex(l=>/^33\. /.test(l));
+const RULES=RULES_END>0?FULL.slice(0,RULES_END):FULL;
+function fullTheory(q,sec){
   const qq=(q||"").trim().toLowerCase();
-  const shown=qq?FULL.filter(l=>l.toLowerCase().includes(qq)):FULL;
-  const cap=shown.slice(0,300);
-  H(`<button class="btn ghost" id="bk" style="width:auto;margin-bottom:8px">← Назад</button><h1>Вся теорія ПДР</h1>
-  <p class="src">Джерело: офіційний текст Правил дорожнього руху (постанова КМУ №1306 від 10.10.2001), редакція від 19.11.2026, zakon.rada.gov.ua.</p>
+  let lines=null,title="Вся теорія ПДР";
+  if(qq){lines=FULL.filter(l=>l.toLowerCase().includes(qq));title="Пошук: "+q;}
+  else if(sec==="all"){lines=FULL;title="Весь текст";}
+  else if(sec){const n=SEC.find(s=>String(s[0])===String(sec));lines=RULES.filter(l=>new RegExp("^"+sec+"\\.").test(l)&&!/^\d+\.\d+\.\d{4}/.test(l));title=sec+". "+(n?n[1]:"");}
+  const back=lines?`<button class="btn ghost" id="up" style="width:auto;margin-bottom:8px">← Усі розділи</button>`:"";
+  const list=`<div class="list">${SEC.map(s=>`<button data-s="${s[0]}"><span class="num">${s[0]}</span><span style="flex:1">${esc(s[1])}</span></button>`).join("")}</div>`;
+  let body;
+  if(!lines) body=`<div class="card">${list}</div><button class="btn yel" id="allBtn" style="margin-top:12px">Весь текст одним списком</button>`;
+  else if(!lines.length) body=`<div class="card"><p class="mut">У цьому розділі немає тексту правил. Знаки дивись у розділі «Вчити», там картинки.</p></div>`;
+  else body=`<div class="card fulltext">${lines.slice(0,600).map(l=>`<p>${esc(l)}</p>`).join("")}</div>${lines.length>600?`<p class="sm mut">Показано 600 з ${lines.length}. Уточни пошук.</p>`:""}`;
+  H(`<button class="btn ghost" id="bk" style="width:auto;margin-bottom:8px">← Вчити</button>${back}<h1>${esc(title)}</h1>
+  <p class="src">Джерело: офіційний текст ПДР (постанова КМУ №1306), редакція від 19.11.2026, zakon.rada.gov.ua.</p>
   <input type="text" id="fq" placeholder="Пошук, напр. обгін, 12.4, трамвай" value="${esc(q||"")}" style="margin:8px 0">
-  <p class="sm mut">Знайдено рядків: ${shown.length}${cap.length<shown.length?" (показано перші 300, уточни пошук)":""}</p>
-  <div class="card fulltext">${cap.map(l=>`<p>${esc(l)}</p>`).join("")}</div>`);
-  on("#bk",()=>learnMenu());
-  const inp=view.querySelector("#fq");
-  inp.addEventListener("keydown",e=>{if(e.key==="Enter")fullTheory(inp.value)});
+  ${body}`);
+  on("#bk",()=>learnMenu());on("#up",()=>fullTheory());on("#allBtn",()=>fullTheory("","all"));
+  on("[data-s]",e=>fullTheory("",e.currentTarget.dataset.s));
+  const inp=view.querySelector("#fq");inp.addEventListener("keydown",e=>{if(e.key==="Enter")fullTheory(inp.value)});
 }
 function learnSec(n){
   const s=SEC.find(x=>x[0]===n),qs=secQ(n),cs=CARDS.filter(c=>c.s===n);
