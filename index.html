@@ -335,7 +335,13 @@ const QD=[
 [24,"З якого віку можна вчитися водінню мопеда?",["12 років","14 років","16 років","18 років"],1,"П. 24.2: навчатися водінню мотоцикла чи мопеда можна з 14 років.",null,"AM"],
 [2,"Мопедист під час руху зобов'язаний:",["Бути в застебнутому мотошоломі","Не вмикати фари вдень","Їхати по тротуару","Возити без шолома двох пасажирів"],0,"П. 2.3 г: на мопеді — застебнутий мотошолом, і не возити пасажирів без застебнутих мотошоломів.",null,"AM"]
 ];
-const Q=QD.map((r,i)=>({id:"q"+(i+1),s:r[0],q:r[1],o:r[2],a:r[3],e:r[4],sign:r[5]||null,c:r[6]||"B"}));
+/* Схеми до ситуаційних питань (малює xSvg, як у грі «Перехрестя»). Ключ — точний текст питання. */
+const SCN={
+"Нерегульоване перехрестя рівнозначних доріг, наближається трамвай. Хто має перевагу?":{cars:[["A","S","straight"],["T","W","straight","tram"]],cap:"А — ти. Т — трамвай, що їде по рейках."},
+"Ти на другорядній дорозі. Кому даєш дорогу на перехресті?":{main:"NS",cars:[["A","E","straight"],["B","N","straight"],["C","S","straight"]],cap:"А — ти на другорядній. Жовта смуга — головна дорога, на ній B і C."},
+"Повертаєш ліворуч на зелений. Кого пропускаєш?":{light:true,cars:[["A","S","left"],["B","N","straight"]],cap:"А — ти повертаєш ліворуч. B — зустрічний, що їде прямо. Його пропускаєш."}
+};
+const Q=QD.map((r,i)=>({id:"q"+(i+1),s:r[0],q:r[1],o:r[2],a:r[3],e:r[4],sign:r[5]||null,c:r[6]||"B",scene:SCN[r[1]]||null}));
 
 /* ---------------- ФЛЕШ-КАРТКИ ---------------- */
 const NUMS=[
@@ -473,7 +479,7 @@ function renderQ(st){
   const q=st.list[st.i],ex=st.mode==="exam",pick=st.picks[st.i],done=st.done[st.i];
   const dots=st.list.length<=40?`<div class="dots">${st.list.map((x,j)=>{let c=j===st.i?"cur ":"";if(st.done[j])c+=st.picks[j]===x.a?"ok":"bad";return `<i class="${c}"></i>`}).join("")}</div>`:"";
   H(`<div class="game-top"><span>Питання ${st.i+1} з ${st.list.length}</span>${ex?`<span class="sm">Помилок: ${st.errs||0}/2</span> <span class="timer" id="tm">${fmt(st.end-Date.now())}</span>`:`<span class="sm mut">Розділ ${q.s}</span>`}</div>${dots}
-  <div class="card">${q.sign?`<div class="qsign">${signSvg(q.sign)}</div>`:""}<h3 style="font-family:'Golos Text',sans-serif;font-size:18px">${esc(q.q)}</h3>
+  <div class="card">${q.sign?`<div class="qsign">${signSvg(q.sign)}</div>`:""}${q.scene?`${xSvg(q.scene)}<p class="sm mut" style="text-align:center;margin:6px 0 10px">${esc(q.scene.cap)}</p>`:""}<h3 style="font-family:'Golos Text',sans-serif;font-size:18px">${esc(q.q)}</h3>
   ${q.o.map((o,j)=>{let c="opt";if(done){if(j===q.a)c+=" ok";else if(j===pick)c+=" bad"}else if(ex&&pick===j)c+=" sel";return `<button class="${c}" data-o="${j}" ${done?"disabled":""}>${esc(o)}</button>`}).join("")}
   ${!ex&&done?`<div class="expl"><b>${pick===q.a?"Правильно!":"Помилка."}</b> ${pick===q.a?"":`Правильно: <b>${esc(q.o[q.a])}</b>. `}${esc(q.e)}</div>`:""}</div>
   <div class="row">${st.i>0?`<button class="btn" id="prev">Назад</button>`:""}${ex?`<button class="btn" id="next">${st.i<st.list.length-1?"Далі":"До першого"}</button><button class="btn pri" id="fin">Завершити</button>`:(done?`<button class="btn pri" id="next">${st.i<st.list.length-1?"Далі":"Результат"}</button>`:"")}${!ex?`<button class="btn ghost" id="quit">Вийти</button>`:""}</div>`);
